@@ -1,0 +1,129 @@
+<header>
+  <!-- BANNER ADSTERRA -->
+<div class="ad-banner">
+  <div class="ad-label">Iklan</div>
+  <script async="async" data-cfasync="false" src="https://tuxedoarbourannouncement.com/962fa4d77e3f471085f56dffdc786e5b/invoke.js"></script>
+  <div id="container-962fa4d77e3f471085f56dffdc786e5b"></div>
+</div>
+  <div class="header-left">
+    <h1>LOKER INDONESIA</h1>
+    <p>Platform Lowongan Kerja Terpercaya</p>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="toggleTheme()" title="Ganti Tema">🌙</button>
+    <button class="icon-btn" onclick="toggleNotif()" title="Notifikasi">🔔</button>
+    <button class="btn-login" onclick="showLogin()" id="loginBtn">🔐 Login Admin</button>
+  </div>
+</header>
+
+<main>
+  <div id="dashboard" class="dashboard hidden">
+    <h2>Dashboard Analytics</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalLoker">0</div>
+        <div class="stat-label">Total Loker Aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalKlik">0</div>
+        <div class="stat-label">Total Klik WA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalShare">0</div>
+        <div class="stat-label">Total Di-Share</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalKategori">0</div>
+        <div class="stat-label">Kategori Aktif</div>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-title">Distribusi Kategori</div>
+        <canvas id="chartKategori"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-title">Distribusi Lokasi</div>
+        <canvas id="chartLokasi"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('semua')">Semua Loker</button>
+    <button class="tab-btn" onclick="switchTab('favorit')">Favorit Saya</button>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Cari posisi atau perusahaan..." onkeyup="filterLoker()">
+    <select id="filterKategori" onchange="filterLoker()"><option value="">Semua Kategori</option></select>
+    <select id="filterLokasi" onchange="filterLoker()"><option value="">Semua Lokasi</option></select>
+    <button class="btn btn-primary hidden" id="btnTambah" onclick="showForm()" style="grid-column: 1 / -1;">+ Tambah Loker Baru</button>
+  </div>
+  <div id="loker-list"><p class="loading">Memuat lowongan...</p></div>
+</main>
+
+<footer><p>© 2026 LOKER INDONESIA. All rights reserved.</p></footer>
+
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('loginModal')">&times;</span>
+    <h2>Login Admin</h2>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="passwordInput" placeholder="Masukkan password admin">
+    </div>
+    <button class="btn btn-primary" onclick="login()" style="width:100%">Masuk Dashboard</button>
+  </div>
+</div>
+
+<div id="formModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('formModal')">&times;</span>
+    <h2 id="formTitle">Tambah Loker Baru</h2>
+
+    <div class="ai-parser-box">
+      <label>🤖 AI Auto-Fill Loker</label>
+      <textarea id="rawLokerText" rows="6" placeholder="Paste teks loker berantakan dari WA/IG/FB disini..."></textarea>
+      <button class="btn btn-primary" onclick="parseLokerAI()" style="width:100%;margin-top:0.75rem">
+        ✨ Parse Otomatis Jadi Rapi
+      </button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0">
+
+    <input type="hidden" id="editIndex">
+    <div class="form-group"><label>Posisi *</label><input type="text" id="posisi"></div>
+    <div class="form-group"><label>Perusahaan *</label><input type="text" id="perusahaan"></div>
+    <div class="form-group"><label>Kategori Pekerjaan</label><select id="kategori"></select></div>
+    <div class="form-group"><label>Lokasi</label><input type="text" id="lokasi" placeholder="Jakarta Selatan"></div>
+    <div class="form-group"><label>Gaji</label><input type="text" id="gaji" placeholder="Rp 3.000.000"></div>
+    <div class="form-group">
+      <label>Jenis</label>
+      <select id="jenis">
+        <option value="Full Time">Full Time</option>
+        <option value="Part Time">Part Time</option>
+        <option value="Freelance">Freelance</option>
+        <option value="Magang">Magang</option>
+        <option value="Kontrak">Kontrak</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Deskripsi</label><textarea id="deskripsi" rows="3"></textarea></div>
+    <div class="form-group"><label>Kontak WA</label><input type="text" id="kontak" placeholder="6281234567890"></div>
+    <button class="btn btn-primary" onclick="saveLoker()" style="width:100%">Simpan Loker</button>
+  </div>
+</div>
+
+<div id="shareModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('shareModal')">&times;</span>
+    <h2>Bagikan Lowongan</h2>
+    <div class="share-preview" id="sharePreview"></div>
+    <div class="share-text" id="shareText"></div>
+    <div class="share-buttons">
+      <button class="btn btn-primary" onclick="shareWA()">WhatsApp</button>
+      <button class="btn btn-outline" onclick="copyShareText()">Salin Teks</button>
+      <button class="btn btn-outline" onclick="nativeShare()">Bagikan Lainnya</button>
+      <button class="btn btn-outline" onclick="downloadImage()">Unduh Gambar</button>
+    </div>
+  </div>
+</div>
